@@ -43,6 +43,16 @@
                                                         [
                                                             ( personal-core.lib { } ).implementation
                                                             ./proprietary.nix
+                                                            (
+                                                                { ... } :
+                                                                    {
+                                                                        users.users.debug2 =
+                                                                            {
+                                                                                isNormalUser = true ;
+                                                                                password = "password" ;
+                                                                            } ;
+                                                                    }
+                                                            )
                                                         ]
                                                         hardware-configurations
                                                     ] ;
