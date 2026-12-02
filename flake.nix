@@ -39,7 +39,7 @@
                                             inherit system ;
                                             modules =
                                                 [
-                                                    ( promoter-core.lib { } ).implementation
+                                                    ( personal-core.lib { } ).implementation
                                                     ./proprietary.nix
                                                     hardware-configuration
                                                 ] ;
