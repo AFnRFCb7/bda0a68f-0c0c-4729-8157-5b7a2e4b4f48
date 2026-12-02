@@ -32,7 +32,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                     } ;
@@ -48,7 +48,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                     } ;
@@ -66,7 +66,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
                                     } ;
@@ -82,7 +82,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
                                     } ;
@@ -98,7 +98,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/de0eafcd-800f-49c4-a867-19bf29a43f9a.git" ;
                                     } ;
@@ -114,7 +114,7 @@
                                             } ;
                                         hooks =
                                             {
-                                                "post-commit" = git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "private:repository" ;
                                     } ;
