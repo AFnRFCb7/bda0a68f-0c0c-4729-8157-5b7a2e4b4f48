@@ -12,7 +12,8 @@
                     {
                         dot-ssh =
                             {
-                                github = "/run/secrets/dot-ssh" ;
+                                github = "/run/secrets/dot-ssh/github " ;
+                                mobile = "/run/secrets/dot-ssh/mobile" ;
                             } ;
                         password = "/run/secrets/password" ;
                     } ;
