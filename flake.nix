@@ -33,20 +33,27 @@
                     system :
                         let
                             configuration =
-                                hardware-configuration :
+                                hardware-configurations :
                                     nixpkgs.lib.nixosSystem
                                         {
                                             inherit system ;
                                             modules =
-                                                [
-                                                    ( personal-core.lib { } ).implementation
-                                                    ./proprietary.nix
-                                                    hardware-configuration
-                                                ] ;
+                                                builtins.concatLists
+                                                    [
+                                                        [
+                                                            ( personal-core.lib { } ).implementation
+                                                            ./proprietary.nix
+                                                        ]
+                                                        hardware-configurations
+                                                    ] ;
                                         } ;
                             in
                                 {
-                                    nixosConfigurations.laptop = configuration ./hardware-configuration/laptop.nix ;
+                                    nixosConfigurations =
+                                        {
+                                            laptop = configuration [ ./hardware-configuration/laptop.nix ] ;
+                                            virtual-machine = configuration [ ./hardware-configuration/laptop.nix ./secrets.nix ] ;
+                                        } ;
                                     checks.${ system } =
                                         let
                                             generator =
