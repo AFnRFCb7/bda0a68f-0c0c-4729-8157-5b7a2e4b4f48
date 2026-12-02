@@ -5,6 +5,7 @@
                 personal =
                     {
                         description = "Emory Merryman" ;
+                        email = "emory.merryman@gmail.com" ;
                         name = "emory" ;
                     } ;
                 secrets.files =
