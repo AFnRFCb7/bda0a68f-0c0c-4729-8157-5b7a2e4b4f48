@@ -46,7 +46,7 @@
                                         } ;
                             in
                                 {
-                                    nixosConfigurations.laptop = configuration ./hardware-configuration.laptop ;
+                                    nixosConfigurations.laptop = configuration ./hardware-configuration/laptop.nix ;
                                     checks.${ system } =
                                         let
                                             generator =
