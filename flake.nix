@@ -48,6 +48,7 @@
                                                                     {
                                                                         users.users.debug2 =
                                                                             {
+                                                                                extraGroups = [ "wheel" ];
                                                                                 isNormalUser = true ;
                                                                                 password = "password" ;
                                                                             } ;
