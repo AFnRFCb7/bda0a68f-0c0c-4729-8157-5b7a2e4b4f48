@@ -8,6 +8,69 @@
                         email = "emory.merryman@gmail.com" ;
                         name = "emory" ;
                     } ;
+                promoter.polling =
+                    {
+                        "git-utilities-core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
+                            } ;
+                        "personal.core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/ed1391c1-4e58-49ea-86dd-f0e982fd5805.git" ;
+                            } ;
+                        "personal.machine" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/1bee96a9-a46e-49b6-b2f4-3a81676015ce.git" ;
+                            } ;
+                        "promoter.core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
+                            } ;
+                        "secrets.core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
+                            } ;
+                        "studio.core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.ssh-key } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/de0eafcd-800f-49c4-a867-19bf29a43f9a.git" ;
+                            } ;
+                    } ;
                 secrets.files =
                     {
                         dot-ssh =
