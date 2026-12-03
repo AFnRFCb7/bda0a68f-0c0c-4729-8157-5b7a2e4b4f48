@@ -1,0 +1,109 @@
+{
+  "nodes": {
+    "git-utilities-core": {
+      "locked": {
+        "lastModified": 1796176839,
+        "narHash": "sha256-oKLZBXzIb3PdzMEtqzatp1hsDckB3uL0pb9Jz/Y37OY=",
+        "owner": "AFnRFCb7",
+        "repo": "ec2f1b01-983c-4310-b07a-e9c394a8f489",
+        "rev": "15dd3cd421bc25dfd7dd827f82d9acd080850ae0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AFnRFCb7",
+        "repo": "ec2f1b01-983c-4310-b07a-e9c394a8f489",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1751274312,
+        "narHash": "sha256-/bVBlRpECLVzjV19t5KMdMFWSwKLtb5RyXdjz3LJT+g=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "50ab793786d9de88ee30ec4e4c24fb4236fc2674",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-24.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "personal-core": {
+      "inputs": {
+        "git-utilities-core": "git-utilities-core",
+        "promoter-core": "promoter-core",
+        "secrets-core": "secrets-core",
+        "studio-core": "studio-core"
+      },
+      "locked": {
+        "lastModified": 1796310441,
+        "narHash": "sha256-iFH6LfOTgvkhzaI/iUZJ8GW+fVuPbdRZjvYQM13IAhY=",
+        "owner": "AFnRFCb7",
+        "repo": "3c8d48f9-0cbe-459d-83c6-3b054994bd84",
+        "rev": "e2b419ff7d48f16eeb29f37c0656638eca9d35fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AFnRFCb7",
+        "repo": "3c8d48f9-0cbe-459d-83c6-3b054994bd84",
+        "type": "github"
+      }
+    },
+    "promoter-core": {
+      "locked": {
+        "lastModified": 1796217753,
+        "narHash": "sha256-7fz+OdblzLtgzIrLOSPEULpqDJmS9UHPO9qhUqi1ldY=",
+        "owner": "AFnRFCb7",
+        "repo": "5ed1b239-ef69-406b-a793-03d07826b6a5",
+        "rev": "88b55ac0604d9e380f65eb497232926d5f821511",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AFnRFCb7",
+        "repo": "5ed1b239-ef69-406b-a793-03d07826b6a5",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "personal-core": "personal-core"
+      }
+    },
+    "secrets-core": {
+      "locked": {
+        "lastModified": 1796178857,
+        "narHash": "sha256-9uaCPGZYVBs+GbWCvLZFdVonqh1X40RmZTlxYwrwzJg=",
+        "owner": "AFnRFCb7",
+        "repo": "c7e8394b-2e6c-4a06-ac5f-2ca8ac045851",
+        "rev": "1b3b74924576942d064b294d3d4ab33a41c524f2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AFnRFCb7",
+        "repo": "c7e8394b-2e6c-4a06-ac5f-2ca8ac045851",
+        "type": "github"
+      }
+    },
+    "studio-core": {
+      "locked": {
+        "lastModified": 1796214072,
+        "narHash": "sha256-zdHowoyQHeMGFoN0gHFxD8n+L/aVs9C8Uct1vHmPku4=",
+        "owner": "AFnRFCb7",
+        "repo": "de0eafcd-800f-49c4-a867-19bf29a43f9a",
+        "rev": "30490a9609ede9114f3b08586f593d01359a80ed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AFnRFCb7",
+        "repo": "de0eafcd-800f-49c4-a867-19bf29a43f9a",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
