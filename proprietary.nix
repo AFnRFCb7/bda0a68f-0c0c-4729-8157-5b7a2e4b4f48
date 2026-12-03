@@ -12,10 +12,10 @@
                     {
                         dot-ssh =
                             {
-                                github = "/run/secrets/dot-ssh/github " ;
-                                mobile = "/run/secrets/dot-ssh/mobile" ;
+                                github = "/mnt/secrets/dot-ssh/github " ;
+                                mobile = "/mnt/secrets/dot-ssh/mobile" ;
                             } ;
-                        password = "/run/secrets/password" ;
+                        password = "/mnt/secrets/password" ;
                     } ;
                 studio =
                     {
