@@ -26,7 +26,7 @@
                                     {
                                         configs =
                                             {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
+                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } + "/bin/baseline" ;
                                                 "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
                                                 "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                 "user.email" = config.personal.email ;
@@ -71,6 +71,24 @@
                                                 "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
                                             } ;
                                         remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
+                                    } ;
+                                "promoter-core" =
+                                    {
+                                        configs =
+                                            {
+                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
+                                                "alias.nix" = pkgs.nix + "/bin/nix" ;
+                                                "alias.nixos-rebuild" = pkgs.nixos-rebuild + "/bin/nixos-rebuild" ;
+                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
+                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                "user.email" = config.personal.email ;
+                                                "user.name" = config.personal.description ;
+                                            } ;
+                                        hooks =
+                                            {
+                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                            } ;
+                                        remotes.origin = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
                                     } ;
                                 "secrets-core" =
                                     {
