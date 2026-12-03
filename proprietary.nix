@@ -21,123 +21,127 @@
                     {
                         directory = "/tmp/studio" ;
                         repository =
-                            {
-                                "git-utilities-core" =
+                            let
+                                baseline = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
+                                preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } }/bin/preparation" ;
+                                in
                                     {
-                                        configs =
+                                        "git-utilities-core" =
                                             {
-                                                "alias.baseline" = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                             } ;
-                                        hooks =
+                                        "personal-core" =
                                             {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                             } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
-                                    } ;
-                                "personal-core" =
-                                    {
-                                        configs =
+                                        "personal-machine" =
                                             {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.nixos-rebuild" = pkgs.nixos-rebuild + "/bin/nixos-rebuild" ;
+                                                        "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
                                             } ;
-                                        hooks =
+                                        "promoter-core" =
                                             {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.nixos-rebuild" = pkgs.nixos-rebuild + "/bin/nixos-rebuild" ;
+                                                        "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
                                             } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
-                                    } ;
-                                "personal-machine" =
-                                    {
-                                        configs =
+                                        "secrets-core" =
                                             {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.nix" = pkgs.nix + "/bin/nix" ;
-                                                "alias.nixos-rebuild" = pkgs.nixos-rebuild + "/bin/nixos-rebuild" ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
                                             } ;
-                                        hooks =
+                                        "studio-core" =
                                             {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/de0eafcd-800f-49c4-a867-19bf29a43f9a.git" ;
                                             } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
-                                    } ;
-                                "promoter-core" =
-                                    {
-                                        configs =
+                                        "private" =
                                             {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.nix" = pkgs.nix + "/bin/nix" ;
-                                                "alias.nixos-rebuild" = pkgs.nixos-rebuild + "/bin/nixos-rebuild" ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -0 Port=8022 -o StrictHostKeyChecking=accept-new -o User=git" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                    } ;
+                                                remotes.origin = "private:repository" ;
                                             } ;
-                                        hooks =
-                                            {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
-                                            } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
-                                    } ;
-                                "secrets-core" =
-                                    {
-                                        configs =
-                                            {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
-                                            } ;
-                                        hooks =
-                                            {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
-                                            } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
-                                    } ;
-                                "studio-core" =
-                                    {
-                                        configs =
-                                            {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
-                                            } ;
-                                        hooks =
-                                            {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
-                                            } ;
-                                        remotes.origin = "git@github.com:AFnRFCb7/de0eafcd-800f-49c4-a867-19bf29a43f9a.git" ;
-                                    } ;
-                                "private" =
-                                    {
-                                        configs =
-                                            {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } ;
-                                                "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
-                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -0 Port=8022 -o StrictHostKeyChecking=accept-new -o User=git" ;
-                                                "user.email" = config.personal.email ;
-                                                "user.name" = config.personal.description ;
-                                            } ;
-                                        hooks =
-                                            {
-                                                "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
-                                            } ;
-                                        remotes.origin = "private:repository" ;
-                                    } ;
                             } ;
                     } ;
             } ;
