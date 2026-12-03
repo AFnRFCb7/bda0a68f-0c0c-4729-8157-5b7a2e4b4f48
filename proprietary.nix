@@ -66,6 +66,7 @@
                                                         "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
                                                         "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.promote" = "!{ config.promoter.bin.poll }/bin/poll" ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
