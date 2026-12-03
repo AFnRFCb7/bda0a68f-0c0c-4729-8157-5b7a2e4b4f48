@@ -63,7 +63,6 @@
                                                 configs =
                                                     {
                                                         "alias.baseline" = baseline ;
-                                                        "alias.preparation" = preparation ;
                                                         "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
                                                         "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
                                                         "alias.preparation" = preparation ;
