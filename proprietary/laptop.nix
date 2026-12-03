@@ -5,7 +5,7 @@
                 efi.canTouchEfiVariables = true ;
                 systemd-boot.enable = true ;
             } ;
-        wifi =
+        personal.wifi =
             {
                 "bigwhitemachine" =
                     {
