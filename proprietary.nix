@@ -26,7 +26,7 @@
                                     {
                                         configs =
                                             {
-                                                "alias.baseline" = config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } + "/bin/baseline" ;
+                                                "alias.baseline" = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
                                                 "alias.preparation" = config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } ;
                                                 "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                 "user.email" = config.personal.email ;
