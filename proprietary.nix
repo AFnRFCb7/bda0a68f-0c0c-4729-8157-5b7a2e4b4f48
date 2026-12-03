@@ -19,7 +19,7 @@
                     } ;
                 studio =
                     {
-                        directory = "/run/studio" ;
+                        directory = "/tmp/studio" ;
                         repository =
                             {
                                 "git-utilities-core" =
