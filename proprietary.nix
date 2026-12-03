@@ -12,7 +12,7 @@
                     {
                         dot-ssh =
                             {
-                                github = "/mnt/secrets/dot-ssh/github " ;
+                                github = "/mnt/secrets/dot-ssh/github" ;
                                 mobile = "/mnt/secrets/dot-ssh/mobile" ;
                             } ;
                         password = "/mnt/secrets/password" ;
