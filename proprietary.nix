@@ -88,7 +88,7 @@
                                 baseline = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
                                 post-commit = "${ config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; } }/bin/post-commit" ;
                                 preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } }/bin/preparation" ;
-                                scratch = "!${ config.git-utilities.scratch { main = "main" ; remote = "origin" ; } }/bin/scratch" ;
+                                scratch = "!${ config.git-utilities.scratch { remote = "origin" ; target = "main" ; } }/bin/scratch" ;
                                 in
                                     {
                                         "git-utilities-core" =
