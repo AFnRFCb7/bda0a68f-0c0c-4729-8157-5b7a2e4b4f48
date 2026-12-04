@@ -8,8 +8,8 @@
         { nixpkgs , self , personal-core } :
             let
                 check =
-                    system : runNixosTest : { pass } :
-                        runNixosTest
+                    system : runNixOSTest : { pass } :
+                        runNixOSTest
                             {
                                 name = "personal-machine" ;
                                 nodes.client = { ... } : { } ;
@@ -24,9 +24,9 @@
                                         '' ;
                             } ;
                 checks =
-                    system : runNixosTest :
+                    system : runNixOSTest :
                         [
-                            ( check system runNixosTest { pass = true ; } )
+                            ( check system runNixOSTest { pass = true ; } )
                         ] ;
                 implementation = implementation-lambda "x86_64-linux" ;
                 implementation-lambda =
