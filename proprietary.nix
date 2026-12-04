@@ -88,6 +88,7 @@
                                 baseline = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
                                 post-commit = "${ config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; } }/bin/post-commit" ;
                                 preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } }/bin/preparation" ;
+                                scratch = "!${ config.git-utilities.scratch { main = "main" ; remote = "origin" ; } }/bin/scratch" ;
                                 in
                                     {
                                         "git-utilities-core" =
@@ -96,6 +97,7 @@
                                                     {
                                                         "alias.baseline" = baseline ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
@@ -112,6 +114,7 @@
                                                     {
                                                         "alias.baseline" = baseline ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
@@ -131,6 +134,7 @@
                                                         "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
                                                         "alias.preparation" = preparation ;
                                                         "alias.promote" = "!${ config.promoter.bin.poll }/bin/poll" ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
@@ -147,6 +151,7 @@
                                                     {
                                                         "alias.baseline" = baseline ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
@@ -157,12 +162,32 @@
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
                                             } ;
+                                        "private" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
+                                                        "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -o Port=8022 -o StrictHostKeyChecking=accept-new -o HostKey=192.168.1.192 -o HostKeyAlias=mobile" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = post-commit ;
+                                                    } ;
+                                                remotes.origin = "mobile:private" ;
+                                            } ;
                                         "secrets-core" =
                                             {
                                                 configs =
                                                     {
                                                         "alias.baseline" = baseline ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
@@ -179,6 +204,7 @@
                                                     {
                                                         "alias.baseline" = baseline ;
                                                         "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
                                                         "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
                                                         "user.email" = config.personal.email ;
                                                         "user.name" = config.personal.description ;
