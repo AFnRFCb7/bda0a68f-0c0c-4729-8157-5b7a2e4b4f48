@@ -39,11 +39,11 @@
         "studio-core": "studio-core"
       },
       "locked": {
-        "lastModified": 1796383054,
-        "narHash": "sha256-gQ7yF2IhZ8IJ4XZ7uUSUfY1yuQx1Q+qqSUZc0Hqa038=",
+        "lastModified": 1796383677,
+        "narHash": "sha256-Rk4bU85wnFciOesyV2bSKG1PfZDeLYvE2BsxyiF4Q4Y=",
         "owner": "AFnRFCb7",
         "repo": "3c8d48f9-0cbe-459d-83c6-3b054994bd84",
-        "rev": "c5a0f85c1da02a654bcd91702aaa2e92d32a7a5a",
+        "rev": "85c5877bbb50c7ff01dd3fb1ade86f8ca769786f",
         "type": "github"
       },
       "original": {
@@ -54,11 +54,11 @@
     },
     "promoter-core": {
       "locked": {
-        "lastModified": 1796383038,
-        "narHash": "sha256-adYkI0ylzdGoB8NEQAUSh93McR2S9FtH5kMioifc77c=",
+        "lastModified": 1796383659,
+        "narHash": "sha256-xuEhuzWwZE1PvCPva6SkPYwU6X5cmgCX0AsxFMv6cHg=",
         "owner": "AFnRFCb7",
         "repo": "5ed1b239-ef69-406b-a793-03d07826b6a5",
-        "rev": "3c9d33fcd9b72f4a5337dcc5508844451fd9cf9e",
+        "rev": "3267e63f6da3a39af9e5a3e3b6df75dd984bdecb",
         "type": "github"
       },
       "original": {
