@@ -86,6 +86,7 @@
                         repository =
                             let
                                 baseline = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
+                                post-commit = "${ config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; } }/bin/post-commit" ;
                                 preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } }/bin/preparation" ;
                                 in
                                     {
@@ -101,7 +102,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                             } ;
@@ -117,7 +118,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                                             } ;
@@ -136,7 +137,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
                                             } ;
@@ -152,7 +153,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
                                             } ;
@@ -168,7 +169,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" =  post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
                                             } ;
@@ -184,7 +185,7 @@
                                                     } ;
                                                 hooks =
                                                     {
-                                                        "post-commit" = config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; };
+                                                        "post-commit" =  post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/de0eafcd-800f-49c4-a867-19bf29a43f9a.git" ;
                                             } ;
