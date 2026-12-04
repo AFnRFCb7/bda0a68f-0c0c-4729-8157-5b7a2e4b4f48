@@ -18,7 +18,7 @@
                                         email = "emory.merryman@gmail.com" ;
                                         ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
                                     } ;
-                                url = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
+                                url = "git@github.com:AFnRFCb7/ec2f1b01-983c-4310-b07a-e9c394a8f489.git" ;
                             } ;
                         "personal.core" =
                             {
@@ -28,7 +28,7 @@
                                         email = "emory.merryman@gmail.com" ;
                                         ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
                                     } ;
-                                url = "git@github.com:AFnRFCb7/ed1391c1-4e58-49ea-86dd-f0e982fd5805.git" ;
+                                url = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
                             } ;
                         "personal.machine" =
                             {
@@ -104,7 +104,7 @@
                                                     {
                                                         "post-commit" = post-commit ;
                                                     } ;
-                                                remotes.origin = "git@github.com:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84.git" ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/ec2f1b01-983c-4310-b07a-e9c394a8f489.git" ;
                                             } ;
                                         "personal-core" =
                                             {
