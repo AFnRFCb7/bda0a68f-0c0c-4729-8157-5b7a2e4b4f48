@@ -165,16 +165,111 @@
                                         "private" =
                                             {
                                                 configs =
-                                                    {
-                                                        "alias.baseline" = baseline ;
-                                                        "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
-                                                        "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
-                                                        "alias.preparation" = preparation ;
-                                                        "alias.scratch" = scratch ;
-                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -o Port=8022 -o StrictHostKeyChecking=accept-new -o HostKey=192.168.1.192 -o HostKeyAlias=mobile" ;
-                                                        "user.email" = config.personal.email ;
-                                                        "user.name" = config.personal.description ;
-                                                    } ;
+                                                    let
+                                                        rebuild-test =
+                                                            let
+                                                                application =
+                                                                    pkgs.writeShellApplication
+                                                                        {
+                                                                            name = "rebuild-test" ;
+                                                                            runtimeInputs = [ pkgs.coreutils pkgs.git pkgs.mkpasswd pkgs.nixos-rebuild ] ;
+                                                                            text =
+                                                                                ''
+                                                                                    : "${ "$" }{USER:?USER must be exported}"
+                                                                                    CLEAN="$( git status --porcelain )"
+                                                                                    if [[ -n "$CLEAN" ]]
+                                                                                    then
+                                                                                        echo not clean >&2
+                                                                                        exit 9
+                                                                                    else
+                                                                                        if [[ ! -f ./password ]]
+                                                                                        then
+                                                                                            echo missing password >&2
+                                                                                            exit 9
+                                                                                        fi
+                                                                                        PASSWORD="$( cat ./password )"
+                                                                                        sudo mkdir --parents /mnt/secrets/dot-ssh
+                                                                                        sudo chown "$USER":"$(id -gn)" /mnt/secrets
+                                                                                        sudo chown "$USER":"$(id -gn)" /mnt/secrets/dot-ssh
+                                                                                        umask 077
+                                                                                        hash="$(mkpasswd "$PASSWORD")"
+                                                                                        printf '%s\n' "$hash" > /mnt/secrets/password
+                                                                                        printf '%s:%s\n' "$USER" "$hash" | sudo chpasswd --encrypted
+                                                                                        unset PASSWORD hash
+                                                                                        if [[ ! -f ./identity ]]
+                                                                                        then
+                                                                                            echo missing identity >&2
+                                                                                            exit 9
+                                                                                        fi
+                                                                                        install -D -m 0400 ./identity /mnt/secrets/dot-ssh/github
+                                                                                        install -D -m 0400 ./identity /mnt/secrets/dot-ssh/mobile
+                                                                                        WORK_DIR="$( mktemp --directory )"
+                                                                                        trap 'rm --recursive --force "$WORK_DIR"' EXIT
+                                                                                        git clone git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git "$WORK_DIR"
+                                                                                        sudo ${ pkgs.nixos-rebuild }/bin/nixos-rebuild test --flake "$WORK_DIR#laptop"
+                                                                                    fi
+                                                                                '' ;
+                                                                        } ;
+                                                        rebuild-vm =
+                                                            let
+                                                                application =
+                                                                    pkgs.writeShellApplication
+                                                                        {
+                                                                            name = "rebuild-vm" ;
+                                                                            runtimeInputs = [ pkgs.coreutils pkgs.git pkgs.mkpasswd pkgs.nixos-rebuild ] ;
+                                                                            text =
+                                                                                ''
+                                                                                    CLEAN="$( git status --porcelain )"
+                                                                                    if [[ -n "$CLEAN" ]]
+                                                                                    then
+                                                                                        echo not clean >&2
+                                                                                        exit 9
+                                                                                    else
+                                                                                        if [[ ! -f ./password ]]
+                                                                                        then
+                                                                                            echo does not have password >&2
+                                                                                            exit 9
+                                                                                        fi
+                                                                                        PASSWORD="$( cat ./password )"
+                                                                                        IDENTITY=./identity
+                                                                                        if [[ ! -f "$IDENTITY" ]]
+                                                                                        then
+                                                                                            echo does not have identity >&2
+                                                                                            exit 9
+                                                                                        fi
+                                                                                        VIRTUAL_MACHINE_SECRETS_DIRECTORY="$(mktemp --directory)"
+                                                                                        chmod 0700 "$VIRTUAL_MACHINE_SECRETS_DIRECTORY"
+                                                                                        export VIRTUAL_MACHINE_SECRETS_DIRECTORY
+                                                                                        mkpasswd "$PASSWORD" > "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/password"
+                                                                                        chmod 0400 "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/password"
+                                                                                        mkdir --parents "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/dot-ssh"
+                                                                                        cat "$IDENTITY" > "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/dot-ssh/github"
+                                                                                        chmod 0400 "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/dot-ssh/github"
+                                                                                        cat "$IDENTITY" > "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/dot-ssh/mobile"
+                                                                                        chmod 0400 "$VIRTUAL_MACHINE_SECRETS_DIRECTORY/dot-ssh/mobile"
+                                                                                        LOCAL="$( mktemp --directory )"
+                                                                                        export LOCAL
+                                                                                        trap 'rm --recursive --force "$VIRTUAL_MACHINE_SECRETS_DIRECTORY" "$LOCAL"' EXIT
+                                                                                        cd "$LOCAL"
+                                                                                        nixos-rebuild build-vm --impure --no-write-lock-file --refresh --flake 'git+ssh://git@github.com/AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git#virtual-machine'
+                                                                                        ./result/bin/run-nixos-vm
+                                                                                    fi
+                                                                                '' ;
+                                                                        } ;
+                                                                in "!${ application }/bin/rebuild-vm" ;
+                                                        in
+                                                            {
+                                                                "alias.baseline" = baseline ;
+                                                                "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
+                                                                "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
+                                                                "alias.rebuild-test" = rebuild-test ;
+                                                                "alias.rebuild-virtual-machine" = rebuild-virtual-machine ;
+                                                                "alias.preparation" = preparation ;
+                                                                "alias.scratch" = scratch ;
+                                                                "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -o Port=8022 -o StrictHostKeyChecking=accept-new -o HostName=192.168.1.192 -o HostKeyAlias=mobile" ;
+                                                                "user.email" = config.personal.email ;
+                                                                "user.name" = config.personal.description ;
+                                                            } ;
                                                 hooks =
                                                     {
                                                         "post-commit" = post-commit ;
