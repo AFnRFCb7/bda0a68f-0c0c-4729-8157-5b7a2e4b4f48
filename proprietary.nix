@@ -100,6 +100,16 @@
                                     } ;
                                 url = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
                             } ;
+                        "sequential.core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/404a4e0b-3126-4dcc-a59b-5590bc5917f6.git" ;
+                            } ;
                         "studio.core" =
                             {
                                 committer =
@@ -401,6 +411,23 @@
                                                         "post-commit" =  post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/c7e8394b-2e6c-4a06-ac5f-2ca8ac045851.git" ;
+                                            } ;
+                                        "sequential-core" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" =  post-commit ;
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/404a4e0b-3126-4dcc-a59b-5590bc5917f6.git" ;
                                             } ;
                                         "studio-core" =
                                             {
