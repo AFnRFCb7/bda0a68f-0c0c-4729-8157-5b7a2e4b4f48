@@ -265,6 +265,7 @@
                                                                 "alias.nix" = "!${ pkgs.nix }/bin/nix" ;
                                                                 "alias.nixos-rebuild" = "!${ pkgs.nixos-rebuild }/bin/nixos-rebuild" ;
                                                                 "alias.preparation" = preparation ;
+                                                                "alias.rebuild-test" = rebuild-test ;
                                                                 "alias.rebuild-virtual-machine" = rebuild-virtual-machine ;
                                                                 "alias.scratch" = scratch ;
                                                                 "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.mobile } -o Port=8022 -o StrictHostKeyChecking=accept-new -o HostKeyAlias=mobile -o HostName=192.168.1.192 -o HostKeyAlias=mobile" ;
