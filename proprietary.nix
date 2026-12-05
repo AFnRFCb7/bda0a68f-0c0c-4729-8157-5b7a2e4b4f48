@@ -210,6 +210,7 @@
                                                                                     fi
                                                                                 '' ;
                                                                         } ;
+                                                                in "!${ application }/bin/rebuild-test" ;
                                                         rebuild-vm =
                                                             let
                                                                 application =
