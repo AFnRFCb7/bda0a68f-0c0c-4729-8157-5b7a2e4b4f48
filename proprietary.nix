@@ -127,7 +127,7 @@
                             let
                                 baseline = "!${ config.git-utilities.baseline { remote = "origin" ; scratch = "scratch/" ; target = "main" ; } }/bin/baseline" ;
                                 post-commit = "${ config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; } }/bin/post-commit" ;
-                                preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; scratch = "scratch/" ; } }/bin/preparation" ;
+                                preparation = "!${ config.git-utilities.preparation { remote = "origin" ; preparation = "preparation/" ; scratch = "scratch/" ; target = "main" ; } }/bin/preparation" ;
                                 scratch = "!${ config.git-utilities.scratch { remote = "origin" ; target = "main" ; } }/bin/scratch" ;
                                 in
                                     {
