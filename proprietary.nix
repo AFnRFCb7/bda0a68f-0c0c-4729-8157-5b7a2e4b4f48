@@ -164,6 +164,51 @@
                                             } ;
                                         "private" =
                                             let
+                                                rebuild-test =
+                                                    let
+                                                        application =
+                                                            pkgs.writeShellApplication
+                                                                {
+                                                                    name = "rebuild-test" ;
+                                                                    runtimeInputs = [ pkgs.coreutils pkgs.git pkgs.mkpasswd pkgs.nixos-rebuild ] ;
+                                                                    text =
+                                                                        ''
+                                                                            : "${ "$" }{USER:?USER must be exported}"
+                                                                            CLEAN="$( git status --porcelain )"
+                                                                            if [[ -n "$CLEAN" ]]
+                                                                            then
+                                                                                echo not clean >&2
+                                                                                exit 9
+                                                                            else
+                                                                                if [[ ! -f ./password ]]
+                                                                                then
+                                                                                    echo missing password >&2
+                                                                                    exit 9
+                                                                                fi
+                                                                                if [[ ! -f ./identity ]]
+                                                                                then
+                                                                                    echo missing identity >&2
+                                                                                    exit 9
+                                                                                fi
+                                                                                PASSWORD="$( cat ./password )"
+                                                                                sudo mkdir --parents /mnt/secrets/dot-ssh
+                                                                                sudo chown "$USER":"$(id -gn)" /mnt/secrets
+                                                                                sudo chown "$USER":"$(id -gn)" /mnt/secrets/dot-ssh
+                                                                                umask 077
+                                                                                hash="$(mkpasswd "$PASSWORD")"
+                                                                                printf '%s\n' "$hash" > /mnt/secrets/password
+                                                                                printf '%s:%s\n' "$USER" "$hash" | sudo chpasswd --encrypted
+                                                                                unset PASSWORD hash
+                                                                                install -D -m 0400 ./identity /mnt/secrets/dot-ssh/github
+                                                                                install -D -m 0400 ./identity /mnt/secrets/dot-ssh/mobile
+                                                                                WORK_DIR="$( mktemp --directory )"
+                                                                                trap 'rm --recursive --force "$WORK_DIR"' EXIT
+                                                                                git clone git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git "$WORK_DIR"
+                                                                                sudo ${ pkgs.nixos-rebuild }/bin/nixos-rebuild test --flake "$WORK_DIR#laptop"
+                                                                            fi
+                                                                        '' ;
+                                                                } ;
+                                                        in "!${ application }/bin/rebuild-test" ;
                                                 rebuild-virtual-machine =
                                                     let
                                                         application =
