@@ -125,7 +125,7 @@
                         directory = "/tmp/studio" ;
                         repository =
                             let
-                                baseline = "!${ config.git-utilities.baseline { main = "main" ; remote = "origin" ; scratch = "scratch/" ; } }/bin/baseline" ;
+                                baseline = "!${ config.git-utilities.baseline { remote = "origin" ; scratch = "scratch/" ; target = "main" ; } }/bin/baseline" ;
                                 post-commit = "${ config.git-utilities.post-commit { remote = "origin" ; sleep = 1 ; } }/bin/post-commit" ;
                                 preparation = "!${ config.git-utilities.preparation { main = "main" ; remote = "origin" ; preparation = "preparation/" ; } }/bin/preparation" ;
                                 scratch = "!${ config.git-utilities.scratch { remote = "origin" ; target = "main" ; } }/bin/scratch" ;
