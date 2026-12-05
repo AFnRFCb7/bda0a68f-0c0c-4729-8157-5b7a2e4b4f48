@@ -38,7 +38,7 @@
                                         email = "emory.merryman@gmail.com" ;
                                         ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
                                     } ;
-                                url = "git@github.com:AFnRFCb7/1bee96a9-a46e-49b6-b2f4-3a81676015ce.git" ;
+                                url = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
                             } ;
                         "promoter.core" =
                             {
