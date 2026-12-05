@@ -211,12 +211,12 @@
                                                                                 '' ;
                                                                         } ;
                                                                 in "!${ application }/bin/rebuild-test" ;
-                                                        rebuild-vm =
+                                                        rebuild-virtual-machine =
                                                             let
                                                                 application =
                                                                     pkgs.writeShellApplication
                                                                         {
-                                                                            name = "rebuild-vm" ;
+                                                                            name = "rebuild-virtual-machine" ;
                                                                             runtimeInputs = [ pkgs.coreutils pkgs.git pkgs.mkpasswd pkgs.nixos-rebuild ] ;
                                                                             text =
                                                                                 ''
