@@ -348,7 +348,7 @@
                                                                                     fi
                                                                                 '' ;
                                                                         } ;
-                                                                in "!${ application }/bin/rebuild-vm" ;
+                                                                in "!${ application }/bin/rebuild-virtual-machine" ;
                                                         in
                                                             {
                                                                 "alias.baseline" = baseline ;
