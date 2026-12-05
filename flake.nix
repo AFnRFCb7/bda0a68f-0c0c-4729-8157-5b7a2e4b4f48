@@ -25,9 +25,9 @@
                             } ;
                 checks =
                     system : runNixosTest :
-                        [
-                            ( check system runNixosTest { pass = true ; } )
-                        ] ;
+                        {
+                            easy = check system runNixosTest { pass = true ; } ;
+                        } ;
                 implementation = implementation-lambda "x86_64-linux" ;
                 implementation-lambda =
                     system :
