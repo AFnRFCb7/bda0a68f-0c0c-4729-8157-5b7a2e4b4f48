@@ -10,6 +10,16 @@
                     } ;
                 promoter.polling =
                     {
+                        "baseline-core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/860cb71f-fd34-4d2e-8206-fcf28820adf9.git" ;
+                            } ;
                         "git-utilities-core" =
                             {
                                 committer =
@@ -40,6 +50,26 @@
                                     } ;
                                 url = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
                             } ;
+                        "post-commit-core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/289bcb4d-f7c3-40e2-a32a-97db83e6223a.git" ;
+                            } ;
+                        "preparation-core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/9f5f4d30-b18c-46d3-922e-c7ed422ccfd5.git" ;
+                            } ;
                         "promoter.core" =
                             {
                                 committer =
@@ -49,6 +79,16 @@
                                         ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
                                     } ;
                                 url = "git@github.com:AFnRFCb7/5ed1b239-ef69-406b-a793-03d07826b6a5.git" ;
+                            } ;
+                        "scratch-core" =
+                            {
+                                committer =
+                                    {
+                                        name = "Emory Merryman" ;
+                                        email = "emory.merryman@gmail.com" ;
+                                        ssh-command = ''"$SSH"/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new'' ;
+                                    } ;
+                                url = "git@github.com:AFnRFCb7/7384b2f2-d29a-4b42-b170-14d044da05a8.git" ;
                             } ;
                         "secrets.core" =
                             {
@@ -91,6 +131,23 @@
                                 scratch = "!${ config.git-utilities.scratch { remote = "origin" ; target = "main" ; } }/bin/scratch" ;
                                 in
                                     {
+                                        "baseline-core" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = post-commit ;
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/860cb71f-fd34-4d2e-8206-fcf28820adf9.git" ;
+                                            } ;
                                         "git-utilities-core" =
                                             {
                                                 configs =
@@ -144,6 +201,40 @@
                                                         "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "git@github.com:AFnRFCb7/bda0a68f-0c0c-4729-8157-5b7a2e4b4f48.git" ;
+                                            } ;
+                                        "post-commit-core" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = post-commit ;
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/289bcb4d-f7c3-40e2-a32a-97db83e6223a.git" ;
+                                            } ;
+                                        "preparation-core" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = post-commit ;
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/9f5f4d30-b18c-46d3-922e-c7ed422ccfd5.git" ;
                                             } ;
                                         "promoter-core" =
                                             {
@@ -276,6 +367,23 @@
                                                         "post-commit" = post-commit ;
                                                     } ;
                                                 remotes.origin = "mobile:private" ;
+                                            } ;
+                                        "scratch-core" =
+                                            {
+                                                configs =
+                                                    {
+                                                        "alias.baseline" = baseline ;
+                                                        "alias.preparation" = preparation ;
+                                                        "alias.scratch" = scratch ;
+                                                        "core.sshCommand" = "${ pkgs.openssh }/bin/ssh -i ${ config.secrets.files.dot-ssh.github } -o StrictHostKeyChecking=accept-new" ;
+                                                        "user.email" = config.personal.email ;
+                                                        "user.name" = config.personal.description ;
+                                                    } ;
+                                                hooks =
+                                                    {
+                                                        "post-commit" = post-commit ;
+                                                    } ;
+                                                remotes.origin = "git@github.com:AFnRFCb7/7384b2f2-d29a-4b42-b170-14d044da05a8.git" ;
                                             } ;
                                         "secrets-core" =
                                             {
