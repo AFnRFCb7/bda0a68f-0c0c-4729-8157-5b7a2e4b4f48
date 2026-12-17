@@ -2,10 +2,10 @@
     inputs =
         {
             nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11" ;
-            personal-core.url = "github:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84" ;
+            personal.url = "github:AFnRFCb7/3c8d48f9-0cbe-459d-83c6-3b054994bd84" ;
         } ;
     outputs =
-        { nixpkgs , self , personal-core } :
+        { nixpkgs , self , personal } :
             let
                 check =
                     system : runNixosTest : { pass } :
@@ -41,8 +41,13 @@
                                                 builtins.concatLists
                                                     [
                                                         [
-                                                            ( personal-core.lib { } ).implementation
-                                                            ./proprietary.nix
+                                                            ( personal.lib { } ).implementation
+                                                            (
+                                                                { ... } :
+                                                                    {
+                                                                        system.stateVersion = "24.11" ;
+                                                                    }
+                                                            )
                                                         ]
                                                         hardware-configurations
                                                     ] ;
@@ -51,8 +56,8 @@
                                 {
                                     nixosConfigurations =
                                         {
-                                            laptop = configuration [ ./hardware-configuration/laptop.nix ./proprietary/laptop.nix ] ;
-                                            virtual-machine = configuration [ ./hardware-configuration/laptop.nix ./proprietary/virtual-machine.nix ] ;
+                                            personal-laptop = configuration [ ./hardware-configuration/laptop.nix ./proprietary/laptop.nix ] ;
+                                            personal-virtual-machine = configuration [ ./hardware-configuration/virtual-machine.nix ./proprietary/virtual-machine.nix ] ;
                                         } ;
                                     checks.${ system } =
                                         let
