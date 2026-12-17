@@ -56,8 +56,8 @@
                                 {
                                     nixosConfigurations =
                                         {
-                                            personal-laptop = configuration [ ./hardware-configuration/laptop.nix ./proprietary/laptop.nix ] ;
-                                            personal-virtual-machine = configuration [ ./hardware-configuration/virtual-machine.nix ./proprietary/virtual-machine.nix ] ;
+                                            personal-laptop = configuration [ ./laptop/hardware.nix ./laptop/proprietary.nix ] ;
+                                            personal-virtual-machine = configuration [ ./virtual-machine/hardware-configuration.nix ./virtual-machine/proprietary.nix ] ;
                                         } ;
                                     checks.${ system } =
                                         let

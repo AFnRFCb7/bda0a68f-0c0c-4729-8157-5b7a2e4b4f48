@@ -61,11 +61,11 @@
         "studio": "studio"
       },
       "locked": {
-        "lastModified": 1797509939,
-        "narHash": "sha256-WxiNbWwuzFzf5dCsssgJLg9pHie2V37TGsuFL3yvGfQ=",
+        "lastModified": 1797513109,
+        "narHash": "sha256-O3Zdi2ZuSWe3fNyfYflmNjCLsbb5A4mVQBXS9Y5HLjE=",
         "owner": "AFnRFCb7",
         "repo": "3c8d48f9-0cbe-459d-83c6-3b054994bd84",
-        "rev": "914a9b91ab0d004b4c27d821bcd87ee813882860",
+        "rev": "fac8c1f37124869d908bf948e93343bf4480dcd3",
         "type": "github"
       },
       "original": {
